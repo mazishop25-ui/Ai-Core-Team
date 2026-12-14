@@ -1,394 +1,63 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MaziShop AI | Owner Workspace</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MaziShop AI | Owner Workspace</title>
 <style>
-:root{--bg:#f4f6fb;--white:#fff;--navy:#101b32;--blue:#426cf5;--text:#18243a;--muted:#77849a;--line:#e7ebf2;--green:#15966b;--orange:#d99532;--red:#d85d65}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:280px;background:var(--navy);color:#fff;position:fixed;inset:0 auto 0 0;padding:25px 17px;overflow-y:auto;z-index:5}
-.brand{font-size:23px;font-weight:850;letter-spacing:-.7px;padding:4px 10px 25px}
-.brand span{color:#83a4ff}
-.brand small{display:block;font-size:12px;color:#aab7cf;font-weight:500;letter-spacing:1.8px;margin-top:7px}
-.owner{background:#1c2b48;border:1px solid #304361;border-radius:13px;padding:15px;margin-bottom:23px}
-.owner strong{display:block;font-size:15px}
-.owner small{display:block;color:#aab7cf;margin-top:5px;font-size:12px}
-.nav-label{font-size:10px;letter-spacing:1.7px;color:#8293b0;font-weight:800;padding:15px 11px 7px}
-.nav-btn{width:100%;display:flex;align-items:center;gap:13px;border:0;background:transparent;color:#bdc9dc;padding:13px 12px;border-radius:9px;text-align:left;font-size:14px;margin:3px 0}
-.nav-btn:hover,.nav-btn.active{background:#263957;color:#fff}
-.nav-btn.active{box-shadow:inset 3px 0 #83a4ff}
-.nav-btn .ico{width:22px;text-align:center;font-size:17px}
-.sidebar-foot{border-top:1px solid #30405b;margin-top:25px;padding:18px 10px;color:#aab7cf;font-size:12px}
-.main{margin-left:280px;width:calc(100% - 280px);min-width:0}
-.topbar{height:76px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:4}
-.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--text)}
-.top-right{display:flex;align-items:center;gap:13px}
-.status{background:#eaf8f1;color:#14855d;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:700}
-.owner-avatar{width:39px;height:39px;border-radius:50%;background:#e4ebff;color:#365bd0;display:grid;place-items:center;font-weight:800}
-.content{padding:32px 35px 70px;max-width:1600px;margin:auto}
-.page{display:none}.page.active{display:block}
-.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:27px}
-.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:800;color:#8290a6;margin:0 0 9px}
-h1{font-size:31px;letter-spacing:-1px;margin:0 0 9px}
-h2{font-size:22px;margin:0 0 8px}h3{font-size:17px;margin:0 0 7px}
-.sub{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
-.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:12px 17px;font-weight:700;font-size:13px}
-.btn:hover{filter:brightness(.95)}
-.btn.secondary{background:#edf1ff;color:#365bd0}
-.btn.dark{background:#1c2b48}
-.btn.green{background:var(--green)}
-.btn.red{background:#fff0f0;color:#c44b54;border:1px solid #f2d6d8}
-.btn.outline{background:#fff;color:#44536c;border:1px solid var(--line)}
-.btn.small{padding:9px 12px;font-size:12px}
-.grid{display:grid;gap:17px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:27px}
-.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;box-shadow:0 3px 12px #1d315008}
-.stat-label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px}
-.stat-value{font-size:32px;font-weight:850;margin:13px 0 6px}
-.stat-note{font-size:12px;color:var(--muted)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px;gap:15px}
-.section-head p{font-size:13px;color:var(--muted);margin:5px 0 0}
-.core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.leader{padding:23px;position:relative;overflow:hidden;cursor:pointer;transition:.2s}
-.leader:hover,.member:hover{transform:translateY(-3px);box-shadow:0 10px 28px #1d315015}
-.leader-top{display:flex;align-items:center;gap:16px}
-.leader-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:850;color:#fff;background:linear-gradient(135deg,#658dff,#344fc4);box-shadow:0 0 0 7px #edf1ff}
-.leader:nth-child(2) .leader-avatar{background:linear-gradient(135deg,#b07be9,#7148b8)}
-.leader:nth-child(3) .leader-avatar{background:linear-gradient(135deg,#28b99c,#16816e)}
-.leader:nth-child(4) .leader-avatar{background:linear-gradient(135deg,#e6a54d,#c7792a)}
-.leader-name{font-size:21px;font-weight:850}
-.leader-role{font-size:13px;color:var(--muted);margin-top:5px}
-.leader-desc{font-size:13px;color:#68758a;line-height:1.6;margin:20px 0}
-.leader-actions{display:flex;gap:9px;flex-wrap:wrap}
-.pill{font-size:11px;font-weight:800;padding:6px 10px;border-radius:20px;background:#eaf8f1;color:#14855d}
-.member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.member{cursor:pointer;transition:.2s}
-.member-head{display:flex;gap:12px;align-items:center}
-.member-avatar{width:45px;height:45px;border-radius:12px;background:#edf1ff;color:#426cf5;display:grid;place-items:center;font-weight:850}
-.member-name{font-size:15px;font-weight:800}
-.member-role{font-size:12px;color:var(--muted);margin-top:4px}
-.member p{font-size:12px;color:#718097;line-height:1.6;margin:16px 0}
-.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
-.panel-title p{font-size:13px;color:var(--muted);margin:4px 0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-top:1px solid #edf0f5}
-.row:first-of-type{border-top:0}
-.row strong{font-size:14px}.row small{display:block;color:var(--muted);font-size:12px;margin-top:5px}
-.two{grid-template-columns:1.2fr .8fr}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.field{margin:14px 0}
-.field label{display:block;font-size:12px;font-weight:800;margin-bottom:8px;color:#526079}
-.field input,.field textarea,.field select,.search{width:100%;border:1px solid #dfe5ef;border-radius:9px;padding:13px;background:#fff;outline:none;font-size:13px;color:var(--text)}
-.field textarea{min-height:100px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:#7391ff}
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:16px 13px;border-bottom:1px solid #edf0f5;font-size:13px}
-th{font-size:11px;color:#8390a4;letter-spacing:.8px}
-.tag{font-size:11px;font-weight:800;border-radius:20px;padding:6px 9px;background:#eef2ff;color:#4264c8}
-.tag.done{background:#e8f8f0;color:#16845c}.tag.pending{background:#fff5e5;color:#a46e18}.tag.reject{background:#fff0f0;color:#bd5057}
-.voice-layout{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.voice-card{text-align:center;padding:30px}
-.voice-circle{width:125px;height:125px;border-radius:50%;margin:23px auto;background:linear-gradient(145deg,#628cff,#3152c8);color:white;display:grid;place-items:center;font-size:37px;font-weight:900;box-shadow:0 0 0 12px #edf1ff;transition:.2s}
-.voice-circle.speaking{animation:pulse 1s infinite;box-shadow:0 0 0 12px #e8efff,0 0 0 24px #f1f4ff}
-@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 18px #e8efff,0 0 0 32px #f1f4ff}}
-.transcript{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:15px;text-align:left;min-height:95px;font-size:13px;line-height:1.7;color:#526079;white-space:pre-wrap}
-.voice-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:17px 0}
-.meeting-members{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.check-member{padding:12px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:9px;font-size:13px}
-.check-member input{width:17px;height:17px}
-.approval-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.approval h3{margin-top:14px}.approval p{font-size:13px;color:var(--muted);line-height:1.6}
-.approval-actions{display:flex;gap:9px;margin-top:16px}
-.report{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 0;border-top:1px solid var(--line)}
-.report:first-of-type{border-top:0}
-.report strong{font-size:14px}.report small{display:block;color:var(--muted);margin-top:5px}
-.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#0b1428a8;z-index:20;align-items:center;justify-content:center;padding:18px}
-.modal.open{display:flex}
-.modal-box{background:#fff;border-radius:17px;padding:25px;width:min(650px,100%);max-height:90vh;overflow:auto;position:relative}
-.modal-close{position:absolute;right:18px;top:15px;border:0;background:#f0f2f7;border-radius:50%;width:33px;height:33px;font-size:20px}
-.toast{position:fixed;bottom:22px;right:22px;background:#17243a;color:#fff;padding:14px 18px;border-radius:10px;z-index:40;display:none;font-size:13px}
-.toast.show{display:block}
-.mobile-menu{display:none}
-@media(max-width:1100px){.sidebar{width:240px}.main{margin-left:240px;width:calc(100% - 240px)}.member-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.sidebar{width:270px;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.topbar{padding:0 16px;height:65px}.content{padding:23px 15px 55px}.heading{flex-direction:column}.heading h1{font-size:26px}.stats,.core-grid,.member-grid,.two,.three,.voice-layout,.approval-grid{grid-template-columns:1fr}.mobile-menu{display:block}.top-right .status{display:none}.leader{padding:19px}.leader-name{font-size:18px}.meeting-members{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
-<body>
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-  <div class="brand">MaziShop <span>AI</span><small>OWNER WORKSPACE</small></div>
-  <div class="owner"><strong>👑 MaziShop Owner</strong><small>Full Company Authority · Administrator</small></div>
-  <div class="nav-label">ORGANISATION</div>
-  <button class="nav-btn active" data-page="home"><span class="ico">▦</span>Owner Dashboard</button>
-  <button class="nav-btn" data-page="core"><span class="ico">♙</span>Core Leadership</button>
-  <button class="nav-btn" data-page="departments"><span class="ico">♧</span>Department Teams</button>
-  <button class="nav-btn" data-page="work"><span class="ico">☷</span>Tasks & Projects</button>
-  <button class="nav-btn" data-page="status"><span class="ico">◷</span>Work Status</button>
-  <div class="nav-label">COMMUNICATION</div>
-  <button class="nav-btn" data-page="meetings"><span class="ico">◉</span>Meetings</button>
-  <button class="nav-btn" data-page="mom"><span class="ico">▤</span>Meeting MOM</button>
-  <div class="nav-label">CONTROL CENTRE</div>
-  <button class="nav-btn" data-page="approvals"><span class="ico">✓</span>Approvals Centre</button>
-  <button class="nav-btn" data-page="finance"><span class="ico">₹</span>Finance</button>
-  <button class="nav-btn" data-page="investors"><span class="ico">↗</span>Investors & Research</button>
-  <button class="nav-btn" data-page="reports"><span class="ico">▧</span>Reports</button>
-  <div class="nav-label">SYSTEM</div>
-  <button class="nav-btn" data-page="settings"><span class="ico">⚙</span>Settings & Integrations</button>
-  <div class="sidebar-foot">MaziShop AI Co.<br>Owner access · All departments</div>
-</aside>
-
-<main class="main">
-<header class="topbar">
-  <div class="crumb"><button class="btn outline small mobile-menu" onclick="toggleSidebar()">☰</button> MaziShop AI <b>/ Owner Workspace</b></div>
-  <div class="top-right"><span class="status">● Prototype workspace</span><div class="owner-avatar">OW</div></div>
-</header>
-<div class="content">
-
-<section class="page active" id="home">
-  <div class="heading">
-    <div><p class="eyebrow">COMPANY COMMAND CENTRE</p><h1>Welcome, Owner 👑</h1><p class="sub">Your company. Your leadership. One central workspace to manage the entire MaziShop AI team.</p></div>
-    <button class="btn" onclick="go('meetings')">＋ Start a meeting</button>
-  </div>
-  <div class="grid stats">
-    <div class="card"><div class="stat-label">CORE LEADERS</div><div class="stat-value">4</div><div class="stat-note">CEO · CWO · CTO · CMO</div></div>
-    <div class="card"><div class="stat-label">DEPARTMENT ROLES</div><div class="stat-value" id="roleCount">12</div><div class="stat-note">Specialist team members</div></div>
-    <div class="card"><div class="stat-label">ACTIVE TASKS</div><div class="stat-value" id="activeTasks">0</div><div class="stat-note">Across all departments</div></div>
-    <div class="card"><div class="stat-label">OWNER APPROVALS</div><div class="stat-value" id="approvalCount">0</div><div class="stat-note">Waiting for your decision</div></div>
-  </div>
-  <div class="section-head"><div><h2>Core Leadership Team</h2><p>Your four primary executives report directly to you.</p></div><span class="tag">OWNER LEVEL</span></div>
-  <div class="grid core-grid" id="homeLeaders"></div>
-  <div class="section-head"><div><h2>Company overview</h2><p>Quick access to company-wide work and decisions.</p></div></div>
-  <div class="grid two">
-    <div class="card"><div class="panel-title"><div><h3>Current work</h3><p>Latest project activity</p></div><button class="btn secondary small" onclick="go('work')">View tasks</button></div><div id="homeTasks"></div></div>
-    <div class="card"><div class="panel-title"><div><h3>Pending owner decisions</h3><p>Items escalated by leadership</p></div><button class="btn secondary small" onclick="go('approvals')">Open approvals</button></div><div id="homeApprovals"></div></div>
-  </div>
-</section>
-
-<section class="page" id="core">
-  <div class="heading"><div><p class="eyebrow">TOP MANAGEMENT</p><h1>Core Leadership</h1><p class="sub">The four executives who lead departments, review work and escalate important decisions to you.</p></div></div>
-  <div class="grid core-grid" id="coreLeaders"></div>
-  <div class="card" style="margin-top:20px"><h3>Leadership hierarchy</h3><p class="sub">Owner → CEO, CWO, CTO and CMO → Department specialists and teams.</p></div>
-</section>
-
-<section class="page" id="departments">
-  <div class="heading"><div><p class="eyebrow">SPECIALIST WORKFORCE</p><h1>Department Teams</h1><p class="sub">Department members work under their assigned executive. Their work is reviewed by that executive.</p></div><button class="btn" onclick="openAddRole()">＋ Add a role</button></div>
-  <div class="grid member-grid" id="departmentGrid"></div>
-</section>
-
-<section class="page" id="work">
-  <div class="heading"><div><p class="eyebrow">EXECUTION MANAGEMENT</p><h1>Tasks & Projects</h1><p class="sub">Tasks assigned by leadership to department members, with review and progress tracking.</p></div><button class="btn" onclick="openTask()">＋ Create task</button></div>
-  <div class="card table-wrap"><table><thead><tr><th>TASK / PROJECT</th><th>ASSIGNED TO</th><th>SUPERVISOR</th><th>PRIORITY</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="taskRows"></tbody></table></div>
-</section>
-
-<section class="page" id="status">
-  <div class="heading"><div><p class="eyebrow">COMPANY PROGRESS</p><h1>Work Status & Executive Briefing</h1><p class="sub">Understand what has been completed, what is running and what is planned next.</p></div><button class="btn" onclick="speakStatus()">🔊 Read briefing aloud</button></div>
-  <div class="grid three">
-    <div class="card"><span class="tag done">COMPLETED</span><h2 id="doneCount" style="margin-top:18px">0</h2><p class="sub">Completed work items</p></div>
-    <div class="card"><span class="tag">IN PROGRESS</span><h2 id="progressCount" style="margin-top:18px">0</h2><p class="sub">Currently being executed</p></div>
-    <div class="card"><span class="tag pending">UPCOMING</span><h2 id="upcomingCount" style="margin-top:18px">0</h2><p class="sub">Queued and planned tasks</p></div>
-  </div>
-  <div class="card" style="margin-top:18px"><h3>Owner's executive briefing</h3><p class="sub" style="margin:8px 0 16px">A readable summary of the current work portfolio.</p><div id="statusBrief" class="transcript"></div></div>
-</section>
-
-<section class="page" id="meetings">
-  <div class="heading"><div><p class="eyebrow">LIVE COMMUNICATION</p><h1>Meeting Room</h1><p class="sub">Choose any combination of leadership and department members to start a meeting.</p></div></div>
-  <div class="grid two">
-    <div class="card">
-      <h3>Select meeting participants</h3><p class="sub">You are the Owner and meeting host.</p>
-      <div class="field"><label>MEETING TITLE</label><input id="meetingTitle" placeholder="e.g. Weekly leadership review"></div>
-      <div class="meeting-members" id="meetingMembers"></div>
-      <div style="margin-top:20px"><button class="btn" onclick="startMeeting()">Start meeting with selected members →</button></div>
-    </div>
-    <div class="card voice-card">
-      <span class="tag">OWNER MEETING ROOM</span>
-      <div class="voice-circle" id="meetingOrb">OW</div>
-      <h2 id="meetingHeading">Meeting not started</h2>
-      <p class="sub" id="meetingDescription">Select participants and start your meeting.</p>
-      <div class="voice-actions">
-        <button class="btn green" onclick="startListening('meeting')">🎙 Speak</button>
-        <button class="btn secondary" onclick="stopListening()">Stop listening</button>
-        <button class="btn outline" onclick="speakLast()">🔊 Speak response</button>
-      </div>
-      <div class="transcript" id="meetingTranscript">Your conversation will appear here.</div>
-      <div class="field"><label>TYPE A MESSAGE</label><textarea id="meetingText" placeholder="Ask your team a question..."></textarea></div>
-      <button class="btn" onclick="sendMeetingText()">Send message</button>
-      <button class="btn outline" onclick="endMeeting()">End meeting & save MOM</button>
-    </div>
-  </div>
-</section>
-
-<section class="page" id="mom">
-  <div class="heading"><div><p class="eyebrow">MEETING RECORDS</p><h1>Minutes of Meeting (MOM)</h1><p class="sub">Meeting date, time, participants, discussion and action points.</p></div></div>
-  <div class="card"><div id="momList"></div></div>
-</section>
-
-<section class="page" id="approvals">
-  <div class="heading"><div><p class="eyebrow">OWNER AUTHORITY</p><h1>Approvals Centre</h1><p class="sub">Important decisions escalated by CEO, CWO, CTO and CMO for your final approval.</p></div></div>
-  <div class="grid approval-grid" id="approvalList"></div>
-</section>
-
-<section class="page" id="finance">
-  <div class="heading"><div><p class="eyebrow">FINANCIAL MANAGEMENT</p><h1>Finance & Budget</h1><p class="sub">Financial plans, budgets, cash flow and proposals from the finance team.</p></div></div>
-  <div class="grid three">
-    <div class="card"><div class="stat-label">BUDGET PROPOSALS</div><div class="stat-value" id="budgetCount">0</div><div class="stat-note">Awaiting review</div></div>
-    <div class="card"><div class="stat-label">FINANCE REPORTS</div><div class="stat-value">0</div><div class="stat-note">No live finance integration</div></div>
-    <div class="card"><div class="stat-label">FINANCIAL ACTIONS</div><div class="stat-value">0</div><div class="stat-note">Recorded in this prototype</div></div>
-  </div>
-  <div class="card" style="margin-top:18px"><h3>Finance workspace</h3><p class="sub">Ask the Finance Manager to prepare budgets, cash-flow reports or financial projections. Review their work before making financial commitments.</p><div class="field"><label>FINANCE REQUEST</label><textarea id="financeRequest" placeholder="Prepare a monthly cash-flow report..."></textarea></div><button class="btn" onclick="createRequest('Finance Manager','CWO')">Create finance request</button></div>
-</section>
-
-<section class="page" id="investors">
-  <div class="heading"><div><p class="eyebrow">STRATEGIC INTELLIGENCE</p><h1>Investors & Research</h1><p class="sub">Investor relations, market research, competitor analysis and business intelligence.</p></div></div>
-  <div class="grid two">
-    <div class="card"><h3>Investor Relations</h3><p class="sub">Investor discovery, profile research, outreach drafts and fundraising pipeline.</p><div class="field"><label>INVESTOR RESEARCH REQUEST</label><textarea id="investorRequest" placeholder="Find relevant pre-seed investors for MaziShop..."></textarea></div><button class="btn" onclick="createRequest('Investor Relations Analyst','CEO')">Create investor task</button></div>
-    <div class="card"><h3>Research & Reports</h3><p class="sub">Market sizing, Nagpur zone analysis, retailer acquisition research and growth opportunities.</p><div class="field"><label>RESEARCH REQUEST</label><textarea id="researchRequest" placeholder="Compare the best zones for retailer onboarding..."></textarea></div><button class="btn" onclick="createRequest('Business Research Analyst','CEO')">Create research task</button></div>
-  </div>
-</section>
-
-<section class="page" id="reports">
-  <div class="heading"><div><p class="eyebrow">DELIVERABLES & DOCUMENTATION</p><h1>Reports Centre</h1><p class="sub">Reports prepared by your team can be viewed and downloaded here.</p></div><button class="btn" onclick="downloadReport()">↓ Download work summary</button></div>
-  <div class="card"><div class="panel-title"><div><h3>Available reports</h3><p>Generated from work items recorded in this browser.</p></div></div><div id="reportList"></div></div>
-</section>
-
-<section class="page" id="settings">
-  <div class="heading"><div><p class="eyebrow">WORKSPACE CONFIGURATION</p><h1>Settings & Integrations</h1><p class="sub">Manage company identity and prepare future service integrations.</p></div></div>
-  <div class="grid two">
-    <div class="card"><h3>Company profile</h3><div class="field"><label>COMPANY NAME</label><input value="MaziShop Pvt. Ltd." id="companyName"></div><div class="field"><label>OWNER DISPLAY NAME</label><input value="MaziShop Owner" id="ownerName"></div><button class="btn" onclick="saveSettings()">Save settings</button></div>
-    <div class="card"><h3>Integrations</h3><div class="row"><div><strong>AI model API</strong><small>Requires secure backend and API key</small></div><span class="tag pending">Not connected</span></div><div class="row"><div><strong>Voice interface</strong><small>Browser speech support</small></div><span class="tag done">Browser dependent</span></div><div class="row"><div><strong>Database</strong><small>Persistent cloud storage</small></div><span class="tag pending">Not connected</span></div><div class="row"><div><strong>Email & Calendar</strong><small>Requires account authorization</small></div><span class="tag pending">Not connected</span></div></div>
-  </div>
-  <div class="card" style="margin-top:18px"><h3>Important system note</h3><p class="sub">This GitHub Pages version is a frontend prototype. Real AI conversations, automatic delegation, cross-member review, persistent cloud records and integrations require a hosted backend. Do not put private API keys in this page.</p></div>
-</section>
-
-</div>
-</main>
-</div>
-
-<div class="modal" id="personModal"><div class="modal-box">
-<button class="modal-close" onclick="closeModal('personModal')">×</button>
-<p class="eyebrow">TEAM MEMBER WORKSPACE</p><h2 id="personTitle">Team member</h2><p class="sub" id="personDescription"></p>
-<div class="voice-circle" id="personOrb">AI</div>
-<div class="voice-actions"><button class="btn" onclick="startListening('person')">🎙 Talk</button><button class="btn secondary" onclick="stopListening()">Stop</button><button class="btn outline" onclick="speakLast()">🔊 Speak</button></div>
-<div class="transcript" id="personTranscript">Ask this team member a question.</div>
-<div class="field"><label>YOUR MESSAGE</label><textarea id="personText" placeholder="What did you complete today?"></textarea></div>
-<button class="btn" onclick="sendPersonText()">Send message</button>
-</div></div>
-
-<div class="modal" id="taskModal"><div class="modal-box">
-<button class="modal-close" onclick="closeModal('taskModal')">×</button><h2>Create a task</h2>
-<div class="field"><label>TASK TITLE</label><input id="newTaskTitle" placeholder="Describe the task"></div>
-<div class="field"><label>ASSIGN TO</label><select id="newTaskOwner"></select></div>
-<div class="field"><label>PRIORITY</label><select id="newTaskPriority"><option>High</option><option>Medium</option><option>Low</option></select></div>
-<button class="btn" onclick="saveTask()">Create task</button>
-</div></div>
-
-<div class="modal" id="roleModal"><div class="modal-box">
-<button class="modal-close" onclick="closeModal('roleModal')">×</button><h2>Add a department role</h2>
-<div class="field"><label>ROLE NAME</label><input id="newRoleName" placeholder="e.g. Customer Experience Executive"></div>
-<div class="field"><label>REPORTING EXECUTIVE</label><select id="newRoleBoss"><option>CEO</option><option>CWO</option><option>CTO</option><option>CMO</option></select></div>
-<div class="field"><label>RESPONSIBILITY</label><textarea id="newRoleDesc" placeholder="Describe the role's responsibilities"></textarea></div>
-<button class="btn" onclick="saveRole()">Add role</button>
-</div></div>
-<div class="toast" id="toast"></div>
-
+:root{--n:#091326;--n2:#142440;--b:#3568f5;--p:#eaf0ff;--w:#fff;--bg:#f3f6fb;--t:#17233b;--m:#71809a;--l:#e4e9f2;--g:#15966b;--r:#c64f5a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:Inter,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--b);color:#fff;font-size:12px;font-weight:800}.btn.light{background:var(--p);color:#315bd2}.btn.outline{background:#fff;border:1px solid var(--l);color:#40516d}.btn.green{background:var(--g)}.btn.red{background:#fff0f1;color:var(--r)}.btn.sm{padding:8px 11px}.login{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 80% 20%,#1d3c7c,#0c1730 50%,#060b16);display:grid;place-items:center;padding:20px}.loginbox{width:min(420px,100%);background:#fff;border-radius:20px;padding:36px;box-shadow:0 25px 80px #0008}.logo{font-size:26px;font-weight:900;color:var(--n2)}.logo span{color:var(--b)}.loginbox h1{margin:26px 0 6px;font-size:27px}.muted{color:var(--m);font-size:13px;line-height:1.6}.field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:800;color:#53627b;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid #dce3ef;border-radius:9px;background:#fff}.field textarea{min-height:85px}.loginbox .btn{width:100%;margin-top:8px}.err{font-size:12px;color:var(--r);min-height:18px}.app{display:none;min-height:100vh}.side{position:fixed;inset:0 auto 0 0;width:260px;background:var(--n);color:#fff;padding:23px 16px;overflow:auto;z-index:20}.brand{font-size:23px;font-weight:900;padding:0 10px 20px}.brand span{color:#83a4ff}.brand small{display:block;color:#94a4c0;font-size:10px;letter-spacing:2px;margin-top:6px}.owner{background:#152642;border:1px solid #2b3d5e;padding:13px;border-radius:11px;margin-bottom:18px}.owner small{display:block;color:#aab8d0;font-size:11px;margin-top:5px}.nl{font-size:10px;color:#8192af;letter-spacing:1.5px;font-weight:900;padding:14px 10px 6px}.nav{width:100%;display:flex;gap:11px;align-items:center;text-align:left;border:0;background:none;color:#bdc9dc;padding:12px;border-radius:9px;font-size:13px}.nav.active,.nav:hover{background:#203453;color:white}.main{margin-left:260px}.top{height:68px;background:#fff;border-bottom:1px solid var(--l);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}.crumb{font-size:12px;color:var(--m)}.online{background:#e9f8f1;color:#16845d;padding:8px 11px;border-radius:20px;font-size:11px;font-weight:800}.content{max-width:1500px;margin:auto;padding:28px}.page{display:none}.page.active{display:block}.head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#8290a7;font-weight:900;margin:0 0 8px}.head h1{font-size:29px;margin:0 0 7px}.sub{font-size:13px;color:var(--m);line-height:1.6;margin:0}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,1fr);margin-bottom:25px}.card{background:#fff;border:1px solid var(--l);border-radius:15px;padding:19px;box-shadow:0 3px 12px #15213a08}.statlabel{font-size:10px;color:var(--m);font-weight:900;letter-spacing:1px}.statvalue{font-size:30px;font-weight:900;margin:11px 0 4px}.statnote{font-size:11px;color:var(--m)}.section{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section h2{font-size:20px;margin:0 0 5px}.section p{font-size:12px;color:var(--m);margin:0}.core{grid-template-columns:repeat(2,minmax(0,1fr))}.leader,.member{cursor:pointer;transition:.18s}.leader:hover,.member:hover{transform:translateY(-2px);box-shadow:0 10px 24px #15213a12}.lh,.mh{display:flex;align-items:center;gap:13px}.orb{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#6590ff,#294bc0);color:#fff;font-weight:900;box-shadow:0 0 0 7px #edf1ff}.leader:nth-child(2) .orb{background:linear-gradient(140deg,#ac7de8,#6742af)}.leader:nth-child(3) .orb{background:linear-gradient(140deg,#28b99c,#137c6c)}.leader:nth-child(4) .orb{background:linear-gradient(140deg,#e6aa50,#bd7524)}.lname{font-size:20px;font-weight:900}.role{font-size:12px;color:var(--m);margin-top:4px}.desc{font-size:12px;color:#697891;line-height:1.6;margin:18px 0}.pill,.tag{display:inline-block;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:900;background:#edf1ff;color:#4264c8}.pill{background:#e9f8f1;color:#16845d;margin-top:7px}.members{grid-template-columns:repeat(3,minmax(0,1fr))}.mico{width:42px;height:42px;border-radius:10px;background:#edf1ff;color:#315bd2;display:grid;place-items:center;font-size:11px;font-weight:900}.mname{font-size:14px;font-weight:850}.mrole{font-size:11px;color:var(--m);margin-top:4px}.member p{font-size:11px;color:#71809a;line-height:1.6}.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,1fr)}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panelhead h3{margin:0;font-size:15px}.panelhead p{font-size:11px;color:var(--m);margin:4px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #edf0f5}.row:first-of-type{border-top:0}.row strong{font-size:12px}.row small{display:block;color:var(--m);font-size:10px;margin-top:4px}.done{background:#e8f8f0;color:#16845c}.pending{background:#fff4e4;color:#a46e18}.bad{background:#fff0f1;color:#bd5057}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}td,th{text-align:left;padding:13px 10px;border-bottom:1px solid #edf0f5;font-size:12px}th{font-size:10px;color:#8290a4}.empty{text-align:center;padding:24px;color:var(--m);font-size:12px}.twovoice{grid-template-columns:1fr 1fr}.voicecard{text-align:center}.voiceorb{width:125px;height:125px;border-radius:50%;display:grid;place-items:center;margin:22px auto;background:linear-gradient(140deg,#6590ff,#294bc0);color:white;font-size:30px;font-weight:900;box-shadow:0 0 0 12px #edf1ff}.voiceorb.speaking{animation:pulse 1s infinite}@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 18px #eaf0ff,0 0 0 30px #f2f5ff}}.transcript{white-space:pre-wrap;text-align:left;background:#f6f8fc;border:1px solid var(--l);border-radius:10px;padding:14px;min-height:90px;font-size:12px;line-height:1.7;color:#52617a}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.check{border:1px solid var(--l);border-radius:9px;padding:10px;font-size:11px}.check input{margin-right:7px}.approvalgrid{grid-template-columns:repeat(2,1fr)}.approval p{font-size:12px;color:var(--m);line-height:1.6}.actions{display:flex;gap:8px;margin-top:12px}.report{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--l)}.report strong{font-size:12px}.report small{display:block;color:var(--m);font-size:10px;margin-top:4px}.modal{display:none;position:fixed;inset:0;background:#071020bb;z-index:100;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.modalbox{position:relative;width:min(600px,100%);max-height:92vh;overflow:auto;background:white;border-radius:17px;padding:24px}.close{position:absolute;right:13px;top:12px;border:0;border-radius:50%;width:31px;height:31px;font-size:19px}.toast{display:none;position:fixed;right:20px;bottom:20px;background:#142440;color:#fff;padding:13px 17px;border-radius:10px;z-index:300;font-size:12px}.toast.show{display:block}.mobile{display:none}
+@media(max-width:1050px){.side{width:225px}.main{margin-left:225px}.stats{grid-template-columns:repeat(2,1fr)}.members{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.side{width:265px;transform:translateX(-100%);transition:.2s}.side.open{transform:translateX(0)}.main{margin-left:0}.content{padding:18px 13px}.top{padding:0 13px}.head{flex-direction:column}.head h1{font-size:25px}.core,.members,.two,.three,.twovoice,.approvalgrid{grid-template-columns:1fr}.mobile{display:inline-block}.online{display:none}.checks{grid-template-columns:1fr}}
+</style></head><body>
+<div class="login" id="loginScreen"><div class="loginbox"><div class="logo">MaziShop <span>AI</span></div><p class="muted">OWNER COMMAND CENTRE</p><h1>Welcome back</h1><p class="muted">Sign in to access your company workspace.</p><form id="loginForm"><div class="field"><label>OWNER EMAIL</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Owner email" required></div><div class="field"><label>PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required></div><div class="err" id="loginError"></div><button class="btn">Secure login →</button></form><p class="muted" style="margin-top:16px">Secure login requires the hosted backend. Do not place real credentials in this public website.</p></div></div>
+<div class="app" id="app"><aside class="side" id="side"><div class="brand">MaziShop <span>AI</span><small>OWNER WORKSPACE</small></div><div class="owner"><b>👑 MaziShop Owner</b><small>Full company authority · Administrator</small></div>
+<div class="nl">ORGANISATION</div><button class="nav active" data-page="home">▦　Owner Dashboard</button><button class="nav" data-page="core">♙　Core Leadership</button><button class="nav" data-page="departments">♧　Department Teams</button><button class="nav" data-page="work">☷　Tasks & Projects</button><button class="nav" data-page="status">◷　Work Status</button><div class="nl">COMMUNICATION</div><button class="nav" data-page="meetings">◉　Meetings</button><button class="nav" data-page="mom">▤　Meeting MOM</button><div class="nl">CONTROL CENTRE</div><button class="nav" data-page="approvals">✓　Approvals Centre</button><button class="nav" data-page="finance">₹　Finance</button><button class="nav" data-page="investors">↗　Investors & Research</button><button class="nav" data-page="reports">▧　Reports</button><div class="nl">SYSTEM</div><button class="nav" data-page="settings">⚙　Settings & Integrations</button><button class="nav" onclick="logout()">↪　Sign out</button></aside>
+<main class="main"><header class="top"><div class="crumb"><button class="btn outline sm mobile" onclick="toggleSide()">☰</button> MaziShop AI <b>/ Owner Workspace</b></div><span class="online">● Workspace ready</span></header><div class="content">
+<section class="page active" id="home"><div class="head"><div><p class="eyebrow">COMPANY COMMAND CENTRE</p><h1>Welcome, Owner 👑</h1><p class="sub">Your company. Your leadership. One central workspace.</p></div><button class="btn" onclick="go('meetings')">＋ Start a meeting</button></div><div class="grid stats"><div class="card"><div class="statlabel">CORE LEADERS</div><div class="statvalue">4</div><div class="statnote">CEO · CWO · CTO · CMO</div></div><div class="card"><div class="statlabel">DEPARTMENT ROLES</div><div class="statvalue" id="roleCount">12</div><div class="statnote">Specialist team</div></div><div class="card"><div class="statlabel">ACTIVE TASKS</div><div class="statvalue" id="activeTasks">0</div><div class="statnote">Across departments</div></div><div class="card"><div class="statlabel">OWNER APPROVALS</div><div class="statvalue" id="approvalCount">0</div><div class="statnote">Awaiting decision</div></div></div><div class="section"><div><h2>Core Leadership</h2><p>Your four executives report directly to you.</p></div><span class="tag">OWNER LEVEL</span></div><div class="grid core" id="homeLeaders"></div><div class="card" style="margin-top:15px;text-align:center"><button class="btn" onclick="talkAllLeaders()">🎙 Talk to All Core Leaders</button></div><div class="section"><div><h2>Company overview</h2><p>Latest work and decisions.</p></div></div><div class="grid two"><div class="card"><div class="panelhead"><div><h3>Current work</h3><p>Latest task activity</p></div><button class="btn light sm" onclick="go('work')">View tasks</button></div><div id="homeTasks"></div></div><div class="card"><div class="panelhead"><div><h3>Owner decisions</h3><p>Escalated approvals</p></div><button class="btn light sm" onclick="go('approvals')">Open approvals</button></div><div id="homeApprovals"></div></div></div></section>
+<section class="page" id="core"><div class="head"><div><p class="eyebrow">TOP MANAGEMENT</p><h1>Core Leadership</h1><p class="sub">Your primary executives lead departments and review team work.</p></div></div><div class="grid core" id="coreLeaders"></div><div class="card" style="margin-top:15px;text-align:center"><button class="btn" onclick="talkAllLeaders()">🎙 Talk to All Leaders Together</button></div></section>
+<section class="page" id="departments"><div class="head"><div><p class="eyebrow">SPECIALIST WORKFORCE</p><h1>Department Teams</h1><p class="sub">Department members report to their assigned executive.</p></div><button class="btn" onclick="openModal('roleModal')">＋ Add a role</button></div><div class="grid members" id="departmentGrid"></div><div class="card" style="margin-top:15px;text-align:center"><button class="btn" onclick="talkAllDepartments()">🎙 Talk to All Department Members</button></div></section>
+<section class="page" id="work"><div class="head"><div><p class="eyebrow">EXECUTION MANAGEMENT</p><h1>Tasks & Projects</h1><p class="sub">Assign and track department work.</p></div><button class="btn" onclick="openTask()">＋ Create task</button></div><div class="card tablewrap"><table><thead><tr><th>TASK</th><th>ASSIGNED TO</th><th>SUPERVISOR</th><th>PRIORITY</th><th>STATUS</th><th>UPDATE</th></tr></thead><tbody id="taskRows"></tbody></table></div></section>
+<section class="page" id="status"><div class="head"><div><p class="eyebrow">COMPANY PROGRESS</p><h1>Work Status & Executive Briefing</h1><p class="sub">Completed, running and upcoming work.</p></div><button class="btn" onclick="readStatus()">🔊 Read briefing</button></div><div class="grid three"><div class="card"><span class="tag done">COMPLETED</span><div class="statvalue" id="doneCount">0</div></div><div class="card"><span class="tag">IN PROGRESS</span><div class="statvalue" id="progressCount">0</div></div><div class="card"><span class="tag pending">UPCOMING</span><div class="statvalue" id="upcomingCount">0</div></div></div><div class="card" style="margin-top:15px"><h3>Owner briefing</h3><div class="transcript" id="statusBrief" style="margin-top:12px"></div></div></section>
+<section class="page" id="meetings"><div class="head"><div><p class="eyebrow">LIVE COMMUNICATION</p><h1>Meeting Room</h1><p class="sub">Select participants and speak naturally. Browser voice support required.</p></div></div><div class="grid two"><div class="card"><h3>Select participants</h3><div class="field"><label>MEETING TITLE</label><input id="meetingTitle" placeholder="Weekly leadership review"></div><div class="checks" id="meetingMembers"></div><button class="btn" style="margin-top:15px" onclick="startMeeting()">Start meeting →</button></div><div class="card voicecard"><span class="tag">OWNER MEETING ROOM</span><div class="voiceorb" id="meetingOrb">OW</div><h3 id="meetingHeading">Meeting not started</h3><p class="sub" id="meetingDescription">Select participants and start.</p><div class="transcript" id="meetingTranscript" style="margin-top:14px">Meeting transcript appears here.</div><button class="btn outline" style="margin-top:13px" onclick="stopGroup()">Stop listening</button><button class="btn" style="margin:13px 0 0 6px" onclick="endMeeting()">End meeting & save MOM</button></div></div></section>
+<section class="page" id="mom"><div class="head"><div><p class="eyebrow">MEETING RECORDS</p><h1>Minutes of Meeting</h1><p class="sub">Meeting date, participants and discussion notes.</p></div></div><div class="card" id="momList"></div></section>
+<section class="page" id="approvals"><div class="head"><div><p class="eyebrow">OWNER AUTHORITY</p><h1>Approvals Centre</h1><p class="sub">Leadership decisions escalated for your approval.</p></div></div><div class="grid approvalgrid" id="approvalList"></div></section>
+<section class="page" id="finance"><div class="head"><div><p class="eyebrow">FINANCIAL MANAGEMENT</p><h1>Finance & Budget</h1><p class="sub">Budgets, cash flow and finance proposals.</p></div></div><div class="grid three"><div class="card"><div class="statlabel">BUDGET PROPOSALS</div><div class="statvalue" id="budgetCount">0</div></div><div class="card"><div class="statlabel">FINANCE REPORTS</div><div class="statvalue">0</div></div><div class="card"><div class="statlabel">LIVE INTEGRATIONS</div><div class="statvalue">0</div></div></div><div class="card" style="margin-top:15px"><h3>Finance request</h3><div class="field"><label>REQUEST DETAILS</label><textarea id="financeRequest" placeholder="Prepare a monthly cash-flow report..."></textarea></div><button class="btn" onclick="requestTask('Finance Manager','CWO','financeRequest')">Create finance task</button></div></section>
+<section class="page" id="investors"><div class="head"><div><p class="eyebrow">STRATEGIC INTELLIGENCE</p><h1>Investors & Research</h1><p class="sub">Investor relations, market research and business intelligence.</p></div></div><div class="grid two"><div class="card"><h3>Investor Relations</h3><p class="sub">Investor discovery and fundraising pipeline.</p><div class="field"><label>INVESTOR REQUEST</label><textarea id="investorRequest" placeholder="Research relevant pre-seed investors..."></textarea></div><button class="btn" onclick="requestTask('Investor Relations Analyst','CEO','investorRequest')">Create investor task</button></div><div class="card"><h3>Research & Reports</h3><p class="sub">Market sizing, zone analysis and growth opportunities.</p><div class="field"><label>RESEARCH REQUEST</label><textarea id="researchRequest" placeholder="Compare the best zones for retailer onboarding..."></textarea></div><button class="btn" onclick="requestTask('Business Research Analyst','CEO','researchRequest')">Create research task</button></div></div></section>
+<section class="page" id="reports"><div class="head"><div><p class="eyebrow">DELIVERABLES</p><h1>Reports Centre</h1><p class="sub">Download task and meeting summaries.</p></div><button class="btn" onclick="downloadSummary()">↓ Download summary</button></div><div class="card" id="reportList"></div></section>
+<section class="page" id="settings"><div class="head"><div><p class="eyebrow">SYSTEM CONFIGURATION</p><h1>Settings & Integrations</h1><p class="sub">Company profile and service connections.</p></div></div><div class="grid two"><div class="card"><h3>Company profile</h3><div class="field"><label>COMPANY NAME</label><input id="companyName" value="MaziShop Pvt. Ltd."></div><div class="field"><label>OWNER DISPLAY NAME</label><input id="ownerName" value="MaziShop Owner"></div><button class="btn" onclick="saveSettings()">Save settings</button></div><div class="card"><h3>Integrations</h3><div class="row"><strong>AI model API</strong><span class="tag pending">Backend needed</span></div><div class="row"><strong>Browser voice</strong><span class="tag done">Browser dependent</span></div><div class="row"><strong>Cloud database</strong><span class="tag pending">Not connected</span></div><div class="row"><strong>Email & Calendar</strong><span class="tag pending">Not connected</span></div></div></div><div class="card" style="margin-top:15px"><h3>Security notice</h3><p class="sub">This GitHub Pages frontend must not contain real passwords or API keys. Secure login, actual AI responses, shared cloud records and autonomous task delegation require hosted backend services.</p></div></section>
+</div></main></div>
+<div class="modal" id="personModal"><div class="modalbox" style="text-align:center"><button class="close" onclick="closePerson()">×</button><p class="eyebrow">VOICE ASSISTANT</p><h2 id="personTitle">AI Team Member</h2><p class="sub" id="personDescription"></p><div class="voiceorb" id="personOrb">AI</div><h3 id="voiceState">Starting conversation…</h3><p class="sub">Speak naturally. The assistant listens and responds automatically.</p><div class="transcript" id="personTranscript">Connecting…</div><button class="btn outline" style="margin-top:13px" onclick="closePerson()">End conversation</button></div></div>
+<div class="modal" id="taskModal"><div class="modalbox"><button class="close" onclick="closeModal('taskModal')">×</button><h2>Create a task</h2><div class="field"><label>TASK TITLE</label><input id="taskTitle" placeholder="Describe task"></div><div class="field"><label>ASSIGN TO</label><select id="taskOwner"></select></div><div class="field"><label>PRIORITY</label><select id="taskPriority"><option>High</option><option>Medium</option><option>Low</option></select></div><button class="btn" onclick="saveTask()">Create task</button></div></div>
+<div class="modal" id="roleModal"><div class="modalbox"><button class="close" onclick="closeModal('roleModal')">×</button><h2>Add department role</h2><div class="field"><label>ROLE NAME</label><input id="roleName" placeholder="Customer Experience Executive"></div><div class="field"><label>REPORTS TO</label><select id="roleBoss"><option>CEO</option><option>CWO</option><option>CTO</option><option>CMO</option></select></div><div class="field"><label>RESPONSIBILITY</label><textarea id="roleDesc"></textarea></div><button class="btn" onclick="saveRole()">Add role</button></div></div><div class="toast" id="toast"></div>
 <script>
-const leaders=[
- {id:"CEO",name:"Chief Executive Officer",short:"CEO",initials:"CEO",desc:"Leads company execution, business operations, priorities and cross-department coordination.",boss:"Owner"},
- {id:"CWO",name:"Chief Workflow Officer",short:"CWO",initials:"CWO",desc:"Oversees department workflows, people operations, finance coordination and task reviews.",boss:"Owner"},
- {id:"CTO",name:"Chief Technology Officer",short:"CTO",initials:"CTO",desc:"Leads technology, engineering, AI systems, infrastructure and product development.",boss:"Owner"},
- {id:"CMO",name:"Chief Marketing Officer",short:"CMO",initials:"CMO",desc:"Leads growth strategy, marketing, customer acquisition, brand and retailer outreach.",boss:"Owner"}
-];
-let roles=[
- {name:"Growth Strategy Manager",boss:"CMO",desc:"Growth planning, market expansion and acquisition strategy."},
- {name:"Marketing & Brand Manager",boss:"CMO",desc:"Brand positioning, campaigns and communication."},
- {name:"Retailer Acquisition Executive",boss:"CMO",desc:"Retailer onboarding and local market outreach."},
- {name:"Customer Growth Executive",boss:"CMO",desc:"Customer acquisition, retention and engagement."},
- {name:"Technology Lead",boss:"CTO",desc:"Product roadmap, development and engineering delivery."},
- {name:"AI & Automation Engineer",boss:"CTO",desc:"AI workflows, automation and intelligent systems."},
- {name:"Data Analyst",boss:"CTO",desc:"Data analysis, dashboards and performance insights."},
- {name:"Business Research Analyst",boss:"CEO",desc:"Business analysis, market research and opportunity assessment."},
- {name:"Founder Office Associate",boss:"CEO",desc:"Founder priorities, coordination, follow-ups and execution support."},
- {name:"Investor Relations Analyst",boss:"CEO",desc:"Investor research, fundraising materials and outreach drafts."},
- {name:"HR & Talent Acquisition Manager",boss:"CWO",desc:"Recruitment, role descriptions and team management."},
- {name:"Finance Manager",boss:"CWO",desc:"Budgeting, cash-flow planning and financial reporting."}
-];
-let tasks=JSON.parse(localStorage.getItem("mz_tasks")||"[]");
-let approvals=JSON.parse(localStorage.getItem("mz_approvals")||"[]");
-let moms=JSON.parse(localStorage.getItem("mz_moms")||"[]");
-let reports=JSON.parse(localStorage.getItem("mz_reports")||"[]");
-let activePerson=null,activeMeeting=[],meetingLines=[],lastSpeech="",recognition=null,listeningTarget=null;
-const $=id=>document.getElementById(id);
-function persist(){localStorage.setItem("mz_tasks",JSON.stringify(tasks));localStorage.setItem("mz_approvals",JSON.stringify(approvals));localStorage.setItem("mz_moms",JSON.stringify(moms));localStorage.setItem("mz_reports",JSON.stringify(reports));}
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2800)}
-function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("sidebar").classList.remove("open");if(id==="status")renderStatus();if(id==="reports")renderReports();if(id==="mom")renderMoms();if(id==="approvals")renderApprovals();window.scrollTo(0,0)}
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-function toggleSidebar(){$("sidebar").classList.toggle("open")}
-function initials(s){return s.split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase()}
-function leaderCard(l){return `<article class="card leader" onclick="openPerson('${l.id}')"><div class="leader-top"><div class="leader-avatar">${l.initials}</div><div><div class="leader-name">${l.short}</div><div class="leader-role">${l.name}</div><div style="margin-top:8px"><span class="pill">Reports to Owner</span></div></div></div><p class="leader-desc">${l.desc}</p><div class="leader-actions"><button class="btn small" onclick="event.stopPropagation();openPerson('${l.id}')">Open workspace</button><button class="btn secondary small" onclick="event.stopPropagation();openPerson('${l.id}')">🎙 Talk</button></div></article>`}
+const $=id=>document.getElementById(id),leaders=[{id:"CEO",name:"Chief Executive Officer",desc:"Company execution, business operations, priorities and cross-department coordination."},{id:"CWO",name:"Chief Workflow Officer",desc:"Department workflows, people operations, finance coordination and task reviews."},{id:"CTO",name:"Chief Technology Officer",desc:"Technology, engineering, AI systems, infrastructure and product development."},{id:"CMO",name:"Chief Marketing Officer",desc:"Growth strategy, marketing, customer acquisition, brand and retailer outreach."}];
+let roles=[["Growth Strategy Manager","CMO","Growth planning, market expansion and acquisition strategy."],["Marketing & Brand Manager","CMO","Brand positioning, campaigns and communication."],["Retailer Acquisition Executive","CMO","Retailer onboarding and local market outreach."],["Customer Growth Executive","CMO","Customer acquisition, retention and engagement."],["Technology Lead","CTO","Product roadmap, development and engineering delivery."],["AI & Automation Engineer","CTO","AI workflows, automation and intelligent systems."],["Data Analyst","CTO","Data analysis, dashboards and performance insights."],["Business Research Analyst","CEO","Business analysis, market research and opportunity assessment."],["Founder Office Associate","CEO","Founder priorities, coordination and follow-ups."],["Investor Relations Analyst","CEO","Investor research, fundraising materials and outreach drafts."],["HR & Talent Acquisition Manager","CWO","Recruitment, role descriptions and team management."],["Finance Manager","CWO","Budgeting, cash-flow planning and financial reporting."]];
+let tasks=JSON.parse(localStorage.getItem("mz_tasks")||"[]"),approvals=JSON.parse(localStorage.getItem("mz_approvals")||"[]"),moms=JSON.parse(localStorage.getItem("mz_moms")||"[]"),reports=JSON.parse(localStorage.getItem("mz_reports")||"[]"),person=null,rec=null,voiceOn=false,groupOn=false,groupRec=null,participants=[],notes=[];
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function save(){for(let k of ["tasks","approvals","moms","reports"])localStorage.setItem("mz_"+k,JSON.stringify(eval(k)))}function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}function logout(){stopPerson();stopGroup();$("app").style.display="none";$("loginScreen").style.display="grid";$("loginForm").reset()}
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginError").textContent="Connecting to secure login…";try{let base=window.MAZISHOP_API_URL||"";let r=await fetch(base+"/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("loginEmail").value,password:$("loginPassword").value})});if(!r.ok)throw Error();let d=await r.json();if(!d.token)throw Error();sessionStorage.setItem("mz_token",d.token);$("loginScreen").style.display="none";$("app").style.display="block"}catch(e){$("loginError").textContent="Secure login backend is not connected. Hosting and authentication setup are required."}};
+function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===id));$("side").classList.remove("open");if(id==="status")renderStatus();if(id==="mom")renderMoms();if(id==="reports")renderReports();if(id==="approvals")renderApprovals();scrollTo(0,0)}document.querySelectorAll(".nav[data-page]").forEach(x=>x.onclick=()=>go(x.dataset.page));function toggleSide(){$("side").classList.toggle("open")}function modal(id){$(id).classList.add("open")}function closeModal(id){$(id).classList.remove("open")}function initials(s){return s.split(/\s+/).map(x=>x[0]).join("").slice(0,3).toUpperCase()}
+function leaderCard(l){return `<article class="card leader" onclick="openLeader('${l.id}')"><div class="lh"><div class="orb">${l.id}</div><div><div class="lname">${l.id}</div><div class="role">${l.name}</div><span class="pill">Reports to Owner</span></div></div><p class="desc">${l.desc}</p><button class="btn light sm" onclick="event.stopPropagation();openLeader('${l.id}')">Open voice assistant →</button></article>`}
 function renderLeaders(){$("homeLeaders").innerHTML=leaders.map(leaderCard).join("");$("coreLeaders").innerHTML=leaders.map(leaderCard).join("")}
-function renderDepartments(){
-$("departmentGrid").innerHTML=roles.map((r,i)=>`<article class="card member" onclick="openRole(${i})"><div class="member-head"><div class="member-avatar">${initials(r.name)}</div><div><div class="member-name">${r.name}</div><div class="member-role">Reports to ${r.boss}</div></div></div><p>${r.desc}</p><button class="btn secondary small" onclick="event.stopPropagation();openRole(${i})">Open member workspace →</button></article>`).join("");
-$("roleCount").textContent=roles.length;
-}
-function openPerson(id){activePerson=leaders.find(x=>x.id===id)||{id,name:id,short:id,desc:"Department executive"};$("personTitle").textContent=activePerson.short+" · "+activePerson.name;$("personDescription").textContent=activePerson.desc+" You are speaking directly with the "+activePerson.short+" workspace.";$("personTranscript").textContent="Ready. Ask your question by voice or text.";$("personOrb").textContent=activePerson.short;$("personText").value="";$("personModal").classList.add("open")}
-function openRole(i){const r=roles[i];activePerson={id:r.name,short:r.name,name:r.name,desc:r.desc,boss:r.boss};$("personTitle").textContent=r.name;$("personDescription").textContent=r.desc+" Reports to "+r.boss+".";$("personTranscript").textContent="Ready. Ask your question by voice or text.";$("personOrb").textContent=initials(r.name);$("personText").value="";$("personModal").classList.add("open")}
-function closeModal(id){$(id).classList.remove("open")}
-function speak(text,targetOrb){if(!("speechSynthesis"in window)){toast("Speech output is not supported by this browser.");return}speechSynthesis.cancel();lastSpeech=text;const u=new SpeechSynthesisUtterance(text);u.lang="hi-IN";u.rate=.95;if(targetOrb){$(targetOrb).classList.add("speaking");u.onend=()=>$(targetOrb).classList.remove("speaking")}speechSynthesis.speak(u)}
-function speakLast(){if(lastSpeech)speak(lastSpeech,activePerson?"personOrb":"meetingOrb")}
-function listen(target){
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){toast("Voice recognition is not supported. Try Chrome and allow microphone access.");return}
-stopListening();recognition=new SR();recognition.lang="hi-IN";recognition.interimResults=false;recognition.continuous=false;listeningTarget=target;
-recognition.onstart=()=>toast("Listening... बोलिए।");
-recognition.onresult=e=>{const t=e.results[0][0].transcript;if(target==="person"){$("personText").value=t;sendPersonText()}else if(target==="meeting"){$("meetingText").value=t;sendMeetingText()}};
-recognition.onerror=e=>toast("Microphone issue: "+e.error);
-recognition.onend=()=>{recognition=null;listeningTarget=null};
-recognition.start();
-}
-function startListening(target){listen(target)}
-function stopListening(){if(recognition){recognition.stop();recognition=null}if("speechSynthesis"in window)speechSynthesis.cancel();$("personOrb").classList.remove("speaking");$("meetingOrb").classList.remove("speaking")}
-function simulatedReply(person,message){
-const p=person.short||person.name;
-let reply="";
-if(/आज|today|काम|work|status|progress|किया|complete/i.test(message)){reply=`${p} की तरफ से अपडेट: इस prototype में अभी वास्तविक task execution और AI backend connected नहीं है। मैं अपने विभाग की priorities, assigned tasks और pending work का structured update backend जुड़ने के बाद दे पाऊँगा। अभी आप मुझे task record करने के लिए कह सकते हैं।`}
-else if(/report|रिपोर्ट|zone|जोन|data|डेटा/i.test(message)){reply=`${p}: मैं इस विषय पर report तैयार करने का request record कर सकता हूँ। वास्तविक research और verified data के लिए AI model तथा research tools को backend से connect करना होगा।`}
-else{reply=`${p}: आपका निर्देश मिला। इस समय मैं prototype workspace में हूँ। आपका message record किया जा सकता है, लेकिन वास्तविक AI reasoning, department coordination और task execution के लिए hosted AI backend अभी connect करना बाकी है।`}
-return reply;
-}
-function sendPersonText(){const msg=$("personText").value.trim();if(!msg)return;const reply=simulatedReply(activePerson,msg);$("personTranscript").textContent="You: "+msg+"\n\n"+reply;$("personText").value="";speak(reply,"personOrb")}
-function buildParticipants(){const all=[...leaders.map(l=>({name:l.short,role:l.name})),...roles.map(r=>({name:r.name,role:r.boss}))];$("meetingMembers").innerHTML=all.map((m,i)=>`<label class="check-member"><input type="checkbox" value="${m.name}" ${i<4?"checked":""}><span>${m.name}</span></label>`).join("")}
-function startMeeting(){activeMeeting=[...$("meetingMembers").querySelectorAll("input:checked")].map(x=>x.value);if(!activeMeeting.length){toast("Select at least one participant.");return}meetingLines=[];$("meetingHeading").textContent=$("meetingTitle").value.trim()||"Owner team meeting";$("meetingDescription").textContent="Meeting participants: "+activeMeeting.join(", ");$("meetingOrb").textContent="●";$("meetingTranscript").textContent="Meeting started. Speak or type your question.";meetingLines.push("Meeting started with: "+activeMeeting.join(", "));toast("Meeting started.")}
-function sendMeetingText(){const msg=$("meetingText").value.trim();if(!msg)return;if(!activeMeeting.length){toast("Start a meeting first.");return}const addressed=activeMeeting.filter(x=>msg.toLowerCase().includes(x.toLowerCase()));const recipients=addressed.length?addressed:activeMeeting.slice(0,4);let answer="";recipients.forEach(name=>{const p=leaders.find(l=>l.short===name)||roles.find(r=>r.name===name)||{name,short:name};answer+=simulatedReply(p,msg)+"\n\n"});meetingLines.push("Owner: "+msg);meetingLines.push("Team: "+answer);$("meetingTranscript").textContent=meetingLines.join("\n\n");$("meetingText").value="";speak(answer,"meetingOrb")}
-function endMeeting(){if(!activeMeeting.length){toast("No active meeting.");return}moms.unshift({title:$("meetingHeading").textContent,date:new Date().toLocaleString(),members:activeMeeting,notes:meetingLines.join("\n\n")});persist();activeMeeting=[];$("meetingHeading").textContent="Meeting ended";$("meetingDescription").textContent="Meeting notes saved in this browser.";renderMoms();toast("Meeting notes saved.");}
-function openTask(){$("newTaskOwner").innerHTML=[...leaders.map(x=>x.short),...roles.map(x=>x.name)].map(x=>`<option>${x}</option>`).join("");$("taskModal").classList.add("open")}
-function saveTask(){const title=$("newTaskTitle").value.trim();if(!title){toast("Enter a task title.");return}const owner=$("newTaskOwner").value;const boss=leaders.find(l=>l.short===owner)?.short||roles.find(r=>r.name===owner)?.boss||"CEO";tasks.unshift({title,owner,boss,priority:$("newTaskPriority").value,status:"Queued",date:new Date().toLocaleDateString()});persist();closeModal("taskModal");$("newTaskTitle").value="";renderAll();toast("Task added to the local task list.")}
-function updateTask(i,status){tasks[i].status=status;persist();renderAll()}
-function renderTasks(){$("taskRows").innerHTML=tasks.map((t,i)=>`<tr><td><strong>${esc(t.title)}</strong></td><td>${esc(t.owner)}</td><td>${esc(t.boss||"CEO")}</td><td>${esc(t.priority)}</td><td><span class="tag ${t.status==="Completed"?"done":t.status==="Review"?"pending":""}">${esc(t.status)}</span></td><td><select onchange="updateTask(${i},this.value)"><option ${t.status==="Queued"?"selected":""}>Queued</option><option ${t.status==="In Progress"?"selected":""}>In Progress</option><option ${t.status==="Review"?"selected":""}>Review</option><option ${t.status==="Completed"?"selected":""}>Completed</option></select></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No tasks yet. Create your first task.</td></tr>';$("activeTasks").textContent=tasks.filter(t=>t.status!=="Completed").length}
-function openAddRole(){$("roleModal").classList.add("open")}
-function saveRole(){const name=$("newRoleName").value.trim();if(!name){toast("Enter a role name.");return}roles.push({name,boss:$("newRoleBoss").value,desc:$("newRoleDesc").value||"Responsibilities to be defined."});closeModal("roleModal");$("newRoleName").value="";$("newRoleDesc").value="";renderDepartments();buildParticipants();toast("Role added to local workspace.")}
-function createRequest(owner,boss){const map={"Finance Manager":"financeRequest","Investor Relations Analyst":"investorRequest","Business Research Analyst":"researchRequest"};const field=map[owner];const text=$(field).value.trim();if(!text){toast("Enter a request first.");return}tasks.unshift({title:text,owner,boss,priority:"High",status:"Queued",date:new Date().toLocaleDateString()});$(field).value="";persist();renderAll();toast("Request added to the task list.")}
-function renderApprovals(){$("approvalList").innerHTML=approvals.map((a,i)=>`<article class="card approval"><span class="tag pending">AWAITING OWNER</span><h3>${esc(a.title)}</h3><p>${esc(a.detail)}</p><small class="sub">Submitted by ${esc(a.from)} · ${esc(a.date)}</small><div class="approval-actions"><button class="btn green small" onclick="decide(${i},true)">✓ Approve</button><button class="btn red small" onclick="decide(${i},false)">Reject</button></div></article>`).join("")||'<div class="card empty">No pending approvals. New owner decisions will appear here when submitted by leadership.</div>';$("approvalCount").textContent=approvals.length;$("homeApprovals").innerHTML=approvals.slice(0,3).map(a=>`<div class="row"><div><strong>${esc(a.title)}</strong><small>${esc(a.from)} · Awaiting owner</small></div><span class="tag pending">Review</span></div>`).join("")||'<div class="empty">No pending approvals.</div>'}
-function decide(i,ok){const a=approvals.splice(i,1)[0];reports.unshift({title:(ok?"Approved: ":"Rejected: ")+a.title,date:new Date().toLocaleString(),content:"Owner decision: "+(ok?"Approved":"Rejected")+"\n"+a.detail});persist();renderAll();toast(ok?"Decision recorded as approved.":"Decision recorded as rejected.");}
-function renderStatus(){const done=tasks.filter(t=>t.status==="Completed"),progress=tasks.filter(t=>t.status==="In Progress"),up=tasks.filter(t=>t.status==="Queued"||t.status==="Review");$("doneCount").textContent=done.length;$("progressCount").textContent=progress.length;$("upcomingCount").textContent=up.length;const lines=["MaziShop work portfolio summary.",`Completed: ${done.length}. In progress: ${progress.length}. Upcoming or under review: ${up.length}.`];tasks.forEach(t=>lines.push(`${t.title} — assigned to ${t.owner} — status ${t.status}.`));$("statusBrief").textContent=lines.join("\n")}
-function speakStatus(){renderStatus();speak($("statusBrief").textContent)}
-function renderMoms(){$("momList").innerHTML=moms.map((m,i)=>`<div class="report"><div><strong>${esc(m.title)}</strong><small>${esc(m.date)} · ${m.members.map(esc).join(", ")}</small><small>${esc(m.notes).slice(0,230)}</small></div><button class="btn secondary small" onclick="downloadMom(${i})">Download MOM</button></div>`).join("")||'<div class="empty">No meetings recorded yet.</div>'}
-function downloadMom(i){const m=moms[i];downloadText("MaziShop-MOM-"+(i+1)+".txt",`${m.title}\n${m.date}\nParticipants: ${m.members.join(", ")}\n\n${m.notes}`)}
-function renderReports(){$("reportList").innerHTML=reports.map((r,i)=>`<div class="report"><div><strong>${esc(r.title)}</strong><small>${esc(r.date)}</small><small>${esc(r.content).slice(0,180)}</small></div><button class="btn secondary small" onclick="downloadReportItem(${i})">Download</button></div>`).join("")||'<div class="empty">No reports have been added yet. Team deliverables will appear here after they are connected to the backend.</div>'}
-function downloadReportItem(i){const r=reports[i];downloadText("MaziShop-Report-"+(i+1)+".txt",r.title+"\n"+r.date+"\n\n"+r.content)}
-function downloadReport(){const body="MAZISHOP OWNER WORK SUMMARY\nGenerated: "+new Date().toLocaleString()+"\n\nTASKS\n"+tasks.map(t=>`${t.title} | ${t.owner} | ${t.status}`).join("\n")+"\n\nMEETING RECORDS\n"+moms.map(m=>`${m.title} | ${m.date}\n${m.notes}`).join("\n\n")+"\n\nREPORTS\n"+reports.map(r=>r.title+"\n"+r.content).join("\n\n");downloadText("MaziShop-Work-Summary.txt",body)}
-function downloadText(name,text){const blob=new Blob([text],{type:"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-function saveSettings(){localStorage.setItem("mz_company",$("companyName").value);localStorage.setItem("mz_owner",$("ownerName").value);toast("Settings saved in this browser.")}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderAll(){renderLeaders();renderDepartments();renderTasks();renderApprovals();renderStatus();renderMoms();renderReports();$("budgetCount").textContent=approvals.filter(a=>/budget|finance/i.test(a.title)).length}
-renderLeaders();renderDepartments();buildParticipants();renderAll();
-$("companyName").value=localStorage.getItem("mz_company")||"MaziShop Pvt. Ltd.";
-$("ownerName").value=localStorage.getItem("mz_owner")||"MaziShop Owner";
-</script>
-</body>
-</html>
+function renderRoles(){$("departmentGrid").innerHTML=roles.map((r,i)=>`<article class="card member" onclick="openRole(${i})"><div class="mh"><div class="mico">${initials(r[0])}</div><div><div class="mname">${esc(r[0])}</div><div class="mrole">Reports to ${r[1]}</div></div></div><p>${esc(r[2])}</p><button class="btn light sm" onclick="event.stopPropagation();openRole(${i})">Open voice assistant →</button></article>`).join("");$("roleCount").textContent=roles.length}
+function greeting(){let h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
+function openLeader(id){person=leaders.find(x=>x.id===id);openVoice()}function openRole(i){let r=roles[i];person={id:r[0],name:r[0],desc:r[2]};openVoice()}
+function openVoice(){stopPerson();$("personTitle").textContent=person.id+" · "+(person.name||person.id);$("personDescription").textContent=person.desc;$("personOrb").textContent=person.id.slice(0,3);$("personTranscript").textContent="Connecting…";$("voiceState").textContent="Starting conversation…";modal("personModal");voiceOn=true;setTimeout(()=>sayPerson(`${greeting()}, Sir. I am ${person.id}. I am ready to help you. What would you like to discuss?`),300)}
+function stopPerson(){voiceOn=false;if(rec){try{rec.stop()}catch(e){}rec=null}if(window.speechSynthesis)speechSynthesis.cancel();$("personOrb")?.classList.remove("speaking")}function closePerson(){stopPerson();closeModal("personModal")}
+function sayPerson(text){if(!voiceOn)return;if(!("speechSynthesis"in window))return;$("personTranscript").textContent+="\n\n"+text;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.95;u.onstart=()=>{$("voiceState").textContent="Speaking…";$("personOrb").classList.add("speaking")};u.onend=()=>{$("personOrb").classList.remove("speaking");if(voiceOn)listenPerson()};speechSynthesis.speak(u)}
+function reply(member,msg){return `${member}: I heard your instruction: "${msg}". This is currently the website frontend prototype. Browser voice can listen and speak, but intelligent AI answers, company data access and automatic task execution require the hosted AI backend.`}
+function listenPerson(){if(!voiceOn)return;let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("voiceState").textContent="Use Chrome and allow microphone access.";return}try{rec=new SR();rec.lang="en-IN";rec.continuous=false;rec.interimResults=false;rec.onstart=()=>$("voiceState").textContent="Listening… speak now";rec.onresult=e=>{let msg=e.results[0][0].transcript;$("personTranscript").textContent="You: "+msg;let a=reply(person.id,msg);sayPerson(a)};rec.onerror=e=>$("voiceState").textContent="Microphone issue: "+e.error;rec.onend=()=>{rec=null;if(voiceOn&&!speechSynthesis.speaking)setTimeout(listenPerson,500)};rec.start()}catch(e){$("voiceState").textContent="Could not start microphone. Allow microphone permission."}}
+function buildParticipants(){let all=[...leaders.map(x=>x.id),...roles.map(x=>x[0])];$("meetingMembers").innerHTML=all.map((x,i)=>`<label class="check"><input type="checkbox" value="${esc(x)}" ${i<4?"checked":""}>${esc(x)}</label>`).join("")}
+function talkAllLeaders(){go("meetings");$("meetingTitle").value="Owner Meeting with All Core Leaders";$("meetingMembers").querySelectorAll("input").forEach((x,i)=>x.checked=i<4);startMeeting()}function talkAllDepartments(){go("meetings");$("meetingTitle").value="Owner Meeting with All Department Teams";$("meetingMembers").querySelectorAll("input").forEach((x,i)=>x.checked=i>=4);startMeeting()}
+function stopGroup(){groupOn=false;if(groupRec){try{groupRec.stop()}catch(e){}groupRec=null}if(window.speechSynthesis)speechSynthesis.cancel();$("meetingOrb").classList.remove("speaking")}
+function startMeeting(){participants=[...$("meetingMembers").querySelectorAll("input:checked")].map(x=>x.value);if(!participants.length)return toast("Select participants");stopGroup();notes=[];$("meetingHeading").textContent=$("meetingTitle").value||"Owner team meeting";$("meetingDescription").textContent="Participants: "+participants.join(", ");$("meetingTranscript").textContent="Meeting started.";notes.push("Participants: "+participants.join(", "));groupOn=true;groupSay(`${greeting()}, Sir. Your meeting is ready with ${participants.join(", ")}. Please speak.`)}
+function groupSay(t){if(!groupOn)return;$("meetingTranscript").textContent+="\n\n"+t;let u=new SpeechSynthesisUtterance(t);u.lang="en-IN";u.onstart=()=>$("meetingOrb").classList.add("speaking");u.onend=()=>{$("meetingOrb").classList.remove("speaking");listenGroup()};speechSynthesis.speak(u)}
+function listenGroup(){if(!groupOn)return;let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("meetingDescription").textContent="Chrome and microphone permission required.";return}try{groupRec=new SR();groupRec.lang="en-IN";groupRec.continuous=false;groupRec.onstart=()=>$("meetingDescription").textContent="Listening to Owner…";groupRec.onresult=e=>{let msg=e.results[0][0].transcript;notes.push("Owner: "+msg);let selected=participants.filter(n=>msg.toLowerCase().includes(n.toLowerCase()));if(!selected.length)selected=participants.slice(0,4);let ans=selected.map(n=>reply(n,msg)).join("\n");notes.push("Team: "+ans);groupSay(ans)};groupRec.onerror=e=>$("meetingDescription").textContent="Microphone issue: "+e.error;groupRec.onend=()=>{groupRec=null;if(groupOn&&!speechSynthesis.speaking)setTimeout(listenGroup,500)};groupRec.start()}catch(e){}}
+function endMeeting(){if(!participants.length)return toast("No active meeting");stopGroup();moms.unshift({title:$("meetingHeading").textContent,date:new Date().toLocaleString(),members:participants,notes:notes.join("\n\n")});save();participants=[];renderMoms();toast("MOM saved in this browser")}
+function openTask(){$("taskOwner").innerHTML=[...leaders.map(x=>x.id),...roles.map(x=>x[0])].map(x=>`<option>${esc(x)}</option>`).join("");modal("taskModal")}function saveTask(){let title=$("taskTitle").value.trim();if(!title)return toast("Enter task title");let owner=$("taskOwner").value,boss=leaders.find(x=>x.id===owner)?.id||roles.find(x=>x[0]===owner)?.[1]||"CEO";tasks.unshift({title,owner,boss,priority:$("taskPriority").value,status:"Queued"});save();closeModal("taskModal");$("taskTitle").value="";renderAll();toast("Task added")}
+function updateTask(i,s){tasks[i].status=s;save();renderAll()}function renderTasks(){$("taskRows").innerHTML=tasks.map((t,i)=>`<tr><td><b>${esc(t.title)}</b></td><td>${esc(t.owner)}</td><td>${esc(t.boss)}</td><td>${esc(t.priority)}</td><td><span class="tag">${esc(t.status)}</span></td><td><select onchange="updateTask(${i},this.value)"><option ${t.status==="Queued"?"selected":""}>Queued</option><option ${t.status==="In Progress"?"selected":""}>In Progress</option><option ${t.status==="Review"?"selected":""}>Review</option><option ${t.status==="Completed"?"selected":""}>Completed</option></select></td></tr>`).join("")||'<tr><td colspan="6" class="empty">No tasks yet. Create your first task.</td></tr>';$("activeTasks").textContent=tasks.filter(x=>x.status!=="Completed").length;$("homeTasks").innerHTML=tasks.slice(0,4).map(t=>`<div class="row"><div><strong>${esc(t.title)}</strong><small>${esc(t.owner)}</small></div><span class="tag">${esc(t.status)}</span></div>`).join("")||'<div class="empty">No tasks created.</div>'}
+function saveRole(){let n=$("roleName").value.trim();if(!n)return toast("Enter role name");roles.push([n,$("roleBoss").value,$("roleDesc").value||"Responsibilities to be defined"]);closeModal("roleModal");renderRoles();buildParticipants();toast("Role added")}
+function requestTask(owner,boss,id){let t=$(id).value.trim();if(!t)return toast("Enter request details");tasks.unshift({title:t,owner,boss,priority:"High",status:"Queued"});$(id).value="";save();renderAll();toast("Request added to tasks")}
+function renderApprovals(){$("approvalList").innerHTML=approvals.map((a,i)=>`<div class="card"><span class="tag pending">AWAITING OWNER</span><h3>${esc(a.title)}</h3><p>${esc(a.detail)}</p><small class="sub">From ${esc(a.from)} · ${esc(a.date)}</small><div class="actions"><button class="btn green sm" onclick="decision(${i},true)">Approve</button><button class="btn red sm" onclick="decision(${i},false)">Reject</button></div></div>`).join("")||'<div class="card empty">No pending approvals. Backend workflow will populate this centre.</div>';$("approvalCount").textContent=approvals.length;$("homeApprovals").innerHTML=approvals.slice(0,3).map(a=>`<div class="row"><strong>${esc(a.title)}</strong><span class="tag pending">Review</span></div>`).join("")||'<div class="empty">No pending approvals.</div>'}
+function decision(i,ok){let a=approvals.splice(i,1)[0];reports.unshift({title:(ok?"Approved: ":"Rejected: ")+a.title,date:new Date().toLocaleString(),content:a.detail});save();renderAll();toast("Decision recorded")}
+function renderStatus(){let d=tasks.filter(x=>x.status==="Completed").length,p=tasks.filter(x=>x.status==="In Progress").length,u=tasks.length-d-p;$("doneCount").textContent=d;$("progressCount").textContent=p;$("upcomingCount").textContent=u;$("statusBrief").textContent=`MaziShop work briefing. ${d} tasks completed, ${p} in progress and ${u} queued or under review.\n`+tasks.map(t=>`${t.title}: assigned to ${t.owner}, status ${t.status}.`).join("\n")}function readStatus(){renderStatus();let u=new SpeechSynthesisUtterance($("statusBrief").textContent);u.lang="en-IN";speechSynthesis.speak(u)}
+function renderMoms(){$("momList").innerHTML=moms.map((m,i)=>`<div class="report"><div><strong>${esc(m.title)}</strong><small>${esc(m.date)} · ${m.members.map(esc).join(", ")}</small><small>${esc(m.notes).slice(0,180)}</small></div><button class="btn light sm" onclick="downloadMOM(${i})">Download</button></div>`).join("")||'<div class="empty">No meeting records yet.</div>'}function downloadMOM(i){let m=moms[i];download("MaziShop-MOM.txt",m.title+"\n"+m.date+"\n"+m.members.join(", ")+"\n\n"+m.notes)}
+function renderReports(){$("reportList").innerHTML=reports.map(r=>`<div class="report"><div><strong>${esc(r.title)}</strong><small>${esc(r.date)}</small><small>${esc(r.content)}</small></div></div>`).join("")||'<div class="empty">No reports yet. Team deliverables require backend integration.</div>'}function downloadSummary(){download("MaziShop-Owner-Summary.txt","MAZISHOP OWNER SUMMARY\n"+new Date().toLocaleString()+"\n\n"+tasks.map(t=>`${t.title} | ${t.owner} | ${t.status}`).join("\n")+"\n\n"+moms.map(m=>m.title+"\n"+m.notes).join("\n\n"))}function download(n,t){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
+function saveSettings(){localStorage.setItem("mz_company",$("companyName").value);localStorage.setItem("mz_owner",$("ownerName").value);toast("Settings saved locally")}
+function renderAll(){renderLeaders();renderRoles();renderTasks();renderApprovals();renderStatus();renderMoms();renderReports();$("budgetCount").textContent=approvals.filter(a=>/budget|finance/i.test(a.title)).length}
+function init(){buildParticipants();renderAll()}init();
+</script></body></html>
