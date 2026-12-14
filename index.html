@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>MaziShop AI Co-Team</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">M</div><div><b>MaziShop</b><small>AI Co-Team</small></div></div>
+    <div class="workspace"><span class="live-dot"></span> CEO WORKSPACE <span class="chev">⌄</span></div>
+    <nav>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="active" href="#overview">▦ <span>Overview</span></a>
+      <a href="#team">♙ <span>AI Team</span></a>
+      <a href="#tasks">☷ <span>Tasks & Projects</span></a>
+      <a href="#meetings">◉ <span>Meetings</span></a>
+      <a href="#approvals">✓ <span>Approval Centre</span><i id="approvalNavCount">2</i></a>
+      <p class="nav-label">INTELLIGENCE</p>
+      <a href="#strategy">✧ <span>Growth Strategy</span></a>
+      <a href="#investors">↗ <span>Investor Research</span></a>
+      <a href="#reports">▤ <span>Reports</span></a>
+      <p class="nav-label">SYSTEM</p>
+      <a href="#settings">⚙ <span>Settings & Integrations</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="avatar">YK</div><div><b>CEO Workspace</b><small>Administrator</small></div><span class="dots">•••</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="crumb">MaziShop <span>/</span> <b>Executive Workspace</b></div><div class="top-actions"><span class="status"><i></i> Demo environment</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar small">YK</div></div></header>
+    <section class="page" id="overview">
+      <div class="welcome"><div><p class="eyebrow">MONDAY, DECEMBER 14, 2026</p><h1>Good day, CEO. <span>✦</span></h1><p class="muted">Your AI leadership team is ready. Here is your company at a glance.</p></div><button class="primary" onclick="openModal('commandModal')">＋ Give a command</button></div>
+      <div class="notice"><b>Prototype mode:</b> This interface demonstrates the workflow. AI execution, live email, investor discovery, cloud scheduling and persistent storage require backend services and your connected accounts.</div>
+      <div class="stats">
+        <article class="stat"><div class="stat-head">AI TEAM MEMBERS <span>♙</span></div><strong id="teamCount">8</strong><small><em>6 departments</em> · 2 awaiting setup</small></article>
+        <article class="stat"><div class="stat-head">ACTIVE TASKS <span>☷</span></div><strong id="activeCount">12</strong><small><em>4 in progress</em> · 8 queued</small></article>
+        <article class="stat"><div class="stat-head">PENDING APPROVALS <span>✓</span></div><strong id="approvalCount">2</strong><small><em>CEO action required</em></small></article>
+        <article class="stat"><div class="stat-head">THIS WEEK'S OUTPUT <span>↗</span></div><strong>34</strong><small><em>+18%</em> vs. last week</small></article>
+      </div>
+      <div class="section-heading"><div><h2>Executive command centre</h2><p class="muted">Your team's current priorities and activity.</p></div><button class="ghost" onclick="showToast('Dashboard refreshed (demo).')">↻ Refresh</button></div>
+      <div class="grid-two">
+        <section class="panel"><div class="panel-title"><div><h3>Team activity</h3><p class="muted">Latest updates from AI employees</p></div><a href="#team">View team →</a></div>
+          <div class="activity"><div class="person purple">CM</div><div><b>Growth Strategy Manager</b><p>Prepared a 30-day retailer acquisition plan for Nagpur.</p><small>Today · 10:42 AM</small></div><span class="pill done">Completed</span></div>
+          <div class="activity"><div class="person blue">IR</div><div><b>Investor Research Analyst</b><p>Shortlisted 5 potential investors for profile review.</p><small>Today · 10:18 AM</small></div><span class="pill review">Review</span></div>
+          <div class="activity"><div class="person green">PT</div><div><b>Product & Tech Lead</b><p>Reviewed deployment checklist and open technical risks.</p><small>Today · 9:30 AM</small></div><span class="pill progress">In progress</span></div>
+          <div class="activity"><div class="person orange">HR</div><div><b>HR Manager</b><p>Drafted role descriptions for operations hiring.</p><small>Yesterday · 5:20 PM</small></div><span class="pill done">Completed</span></div>
+        </section>
+        <section class="panel"><div class="panel-title"><div><h3>CEO priorities</h3><p class="muted">Items that need your attention</p></div><span class="pill review">2 pending</span></div>
+          <div class="priority"><div class="priority-icon">✉</div><div><b>Investor outreach email</b><p>Review the draft before it is sent.</p><small>Investor Relations · High priority</small></div><button class="text-btn" onclick="location.hash='approvals'">Review</button></div>
+          <div class="priority"><div class="priority-icon">₹</div><div><b>Growth campaign budget</b><p>Approve proposed pilot allocation.</p><small>Growth Team · Medium priority</small></div><button class="text-btn" onclick="location.hash='approvals'">Review</button></div>
+          <div class="priority"><div class="priority-icon">◷</div><div><b>Weekly leadership meeting</b><p>Agenda is ready for your review.</p><small>Today · 4:00 PM</small></div><button class="text-btn" onclick="location.hash='meetings'">Open</button></div>
+        </section>
+      </div>
+      <section class="panel command-panel"><div><div class="eyebrow">CEO QUICK COMMAND</div><h3>What should your AI team work on?</h3><p class="muted">Assign a task, ask for a strategy, or request a company update.</p></div><div class="command-input"><input id="quickCommand" placeholder="e.g. Prepare a 30-day growth strategy within ₹25,000..."><button class="primary" onclick="submitCommand()">Send command ↗</button><button class="mic" onclick="voiceCommand()" title="Voice input">🎙</button></div><small class="muted">Voice input availability depends on your browser and device.</small></section>
+    </section>
+
+    <section class="page hidden" id="team">
+      <div class="page-title"><div><p class="eyebrow">PEOPLE & ORGANISATION</p><h1>AI Team</h1><p class="muted">Create roles, assign departments and manage your virtual workforce.</p></div><button class="primary" onclick="openModal('employeeModal')">＋ Add AI employee</button></div>
+      <div class="filters"><input id="teamSearch" placeholder="Search employees..." oninput="renderTeam()"><select id="deptFilter" onchange="renderTeam()"><option value="">All departments</option><option>Leadership</option><option>Growth & Marketing</option><option>Technology</option><option>Finance</option><option>People & HR</option><option>Investor Relations</option><option>Operations</option></select></div>
+      <div class="employee-grid" id="employeeGrid"></div>
+    </section>
+
+    <section class="page hidden" id="tasks">
+      <div class="page-title"><div><p class="eyebrow">EXECUTION</p><h1>Tasks & Projects</h1><p class="muted">Delegate work and track its status across departments.</p></div><button class="primary" onclick="openModal('taskModal')">＋ Create task</button></div>
+      <div class="panel table-wrap"><table><thead><tr><th>TASK</th><th>OWNER</th><th>PRIORITY</th><th>STATUS</th><th>DUE</th></tr></thead><tbody id="taskRows"></tbody></table></div>
+    </section>
+
+    <section class="page hidden" id="meetings">
+      <div class="page-title"><div><p class="eyebrow">VOICE & COLLABORATION</p><h1>AI Meetings</h1><p class="muted">Hold a leadership check-in and hear team updates.</p></div><button class="primary" onclick="startMeeting()">＋ Start meeting</button></div>
+      <div class="meeting-layout"><div class="panel meeting-room"><div class="room-top"><span class="pill progress">MEETING ROOM</span><span class="muted">Hindi / English · Voice-ready UI</span></div><div class="meeting-orbit"><div class="orbit-core">M</div><div class="orbit-person p1">CEO</div><div class="orbit-person p2">COO</div><div class="orbit-person p3">CMO</div><div class="orbit-person p4">CTO</div></div><h2 id="meetingTitle">Leadership stand-up</h2><p class="muted" id="meetingStatus">Start a demo meeting to view sample team updates.</p><div class="meeting-controls"><button class="primary" onclick="startMeeting()">▶ Start meeting</button><button class="ghost" onclick="speakUpdates()">🔊 Read updates aloud</button></div><div id="meetingTranscript" class="transcript"></div></div>
+      <div class="panel"><h3>Meeting agenda</h3><ol class="agenda"><li>Yesterday's completed work</li><li>Today's priorities and blockers</li><li>Growth and fundraising updates</li><li>CEO decisions and next actions</li></ol><div class="divider"></div><h3>Ask the team</h3><textarea id="meetingQuestion" placeholder="Ask: What did you complete today? What is the next growth opportunity?"></textarea><button class="primary full" onclick="askMeeting()">Ask question</button><small class="muted">Sample responses only in this prototype.</small></div></div>
+    </section>
+
+    <section class="page hidden" id="approvals">
+      <div class="page-title"><div><p class="eyebrow">CEO CONTROL GATE</p><h1>Approval Centre</h1><p class="muted">External actions stay paused until you approve them.</p></div><span class="pill review">CEO approval required</span></div>
+      <div id="approvalList" class="approval-list"></div>
+      <div class="notice">Safety rule: email sending, public posting, spending, account changes and other external actions must use explicit CEO approval. Approval should be logged with the exact content and destination.</div>
+    </section>
+
+    <section class="page hidden" id="strategy">
+      <div class="page-title"><div><p class="eyebrow">BUSINESS INTELLIGENCE</p><h1>Growth Strategy</h1><p class="muted">Request plans that account for your stage, budget and business model.</p></div></div>
+      <div class="panel strategy-box"><h3>Build a MaziShop growth plan</h3><label>Strategic objective</label><select id="goal"><option>Increase retailer acquisition in Nagpur</option><option>Improve repeat customer orders</option><option>Prepare for investor readiness</option><option>Expand to a new city</option><option>Improve unit economics</option></select><label>Available budget (INR)</label><input id="budget" type="number" value="25000"><label>Time horizon</label><select id="horizon"><option>30 days</option><option>60 days</option><option>90 days</option><option>6 months</option></select><button class="primary" onclick="generateStrategy()">Generate strategy brief ↗</button><div id="strategyOutput" class="output muted">Your strategy brief will appear here. Live AI analysis requires a configured model API on the backend.</div></div>
+    </section>
+
+    <section class="page hidden" id="investors">
+      <div class="page-title"><div><p class="eyebrow">FUNDRAISING WORKSPACE</p><h1>Investor Research</h1><p class="muted">Define your funding criteria and prepare outreach for CEO review.</p></div><button class="primary" onclick="showToast('Investor search needs a connected research provider.')">＋ New research</button></div>
+      <div class="panel strategy-box"><h3>Investor matching criteria</h3><div class="form-grid"><div><label>Funding stage</label><select><option>Pre-seed</option><option>Seed</option><option>Angel</option></select></div><div><label>Target amount</label><input value="₹1 Crore"></div><div><label>Geography</label><input value="India"></div><div><label>Sector</label><input value="Hyperlocal commerce / RetailTech"></div></div><div class="notice">The live system should verify investor thesis, cheque size, geography, stage and recent activity from reliable sources before marking a match.</div></div>
+      <div class="panel"><h3>Example research pipeline</h3><div class="pipeline"><span>Discovery</span><b>→</b><span>Profile match</span><b>→</b><span>Contact verification</span><b>→</b><span>Draft email</span><b>→</b><span class="pill review">CEO approval</span><b>→</b><span>Send</span></div></div>
+    </section>
+
+    <section class="page hidden" id="reports">
+      <div class="page-title"><div><p class="eyebrow">ACCOUNTABILITY</p><h1>Reports</h1><p class="muted">Daily stand-ups, department summaries and execution reports.</p></div><button class="ghost" onclick="showToast('Report export will be enabled with backend storage.')">Export report ↓</button></div>
+      <div class="panel"><h3>Daily CEO briefing</h3><p class="muted">A production briefing should combine task events, team notes, project metrics and approvals into one source-backed summary.</p><div class="report-line"><b>Completed</b><span>Retailer acquisition plan drafted</span></div><div class="report-line"><b>In progress</b><span>Deployment readiness review</span></div><div class="report-line"><b>Needs CEO</b><span>Investor outreach draft approval</span></div></div>
+    </section>
+
+    <section class="page hidden" id="settings">
+      <div class="page-title"><div><p class="eyebrow">CONFIGURATION</p><h1>Settings & Integrations</h1><p class="muted">Connect services securely through the backend.</p></div></div>
+      <div class="panel integration"><div><b>AI model provider</b><p class="muted">Language model for reasoning and task execution</p></div><span class="pill review">Not connected</span></div>
+      <div class="panel integration"><div><b>Email provider</b><p class="muted">Draft, review and send investor communications</p></div><span class="pill review">Not connected</span></div>
+      <div class="panel integration"><div><b>Voice services</b><p class="muted">Speech recognition and Hindi / English text-to-speech</p></div><span class="pill progress">Browser demo</span></div>
+      <div class="panel integration"><div><b>Database & scheduler</b><p class="muted">Persistent employee memory, task queue and scheduled jobs</p></div><span class="pill review">Not connected</span></div>
+      <div class="notice">Never put API keys, email passwords or private tokens in this GitHub repository or browser JavaScript. Store them as backend environment secrets.</div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="employeeModal"><div class="modal"><button class="close" onclick="closeModal('employeeModal')">×</button><p class="eyebrow">TEAM BUILDER</p><h2>Add AI employee</h2><label>Employee name</label><input id="empName" placeholder="e.g. Aarav"><label>Role / designation</label><select id="empRole"><option>General Manager</option><option>Chief Operating Officer (COO)</option><option>Chief Technology Officer (CTO)</option><option>Chief Marketing Officer (CMO)</option><option>Chief Financial Officer (CFO)</option><option>HR Manager</option><option>Growth Strategist</option><option>Investor Relations Analyst</option><option>Sales Executive</option><option>Product Manager</option><option>Custom role</option></select><label>Department</label><select id="empDept"><option>Leadership</option><option>Operations</option><option>Technology</option><option>Growth & Marketing</option><option>Finance</option><option>People & HR</option><option>Investor Relations</option></select><label>Primary responsibility</label><textarea id="empResponsibility" placeholder="Describe what this employee owns..."></textarea><button class="primary full" onclick="addEmployee()">Create employee</button></div></div>
+<div class="modal-backdrop" id="taskModal"><div class="modal"><button class="close" onclick="closeModal('taskModal')">×</button><p class="eyebrow">WORK ASSIGNMENT</p><h2>Create task</h2><label>Task title</label><input id="taskTitle" placeholder="What needs to be done?"><label>Assign to</label><select id="taskOwner"></select><label>Priority</label><select id="taskPriority"><option>High</option><option>Medium</option><option>Low</option></select><button class="primary full" onclick="addTask()">Create task</button></div></div>
+<div class="modal-backdrop" id="commandModal"><div class="modal"><button class="close" onclick="closeModal('commandModal')">×</button><p class="eyebrow">CEO COMMAND</p><h2>Direct your AI team</h2><textarea id="modalCommand" placeholder="Tell the team what to research, plan or execute..."></textarea><label>Route command to</label><select id="commandDept"><option>Best-fit department (automatic)</option><option>Leadership</option><option>Operations</option><option>Technology</option><option>Growth & Marketing</option><option>Finance</option><option>Investor Relations</option></select><button class="primary full" onclick="sendModalCommand()">Submit command</button></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
