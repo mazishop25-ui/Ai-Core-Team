@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:,">
   <title>MaziShop AI Co-Team</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -31,11 +32,11 @@
   <main class="main">
     <header class="topbar"><div class="crumb">MaziShop <span>/</span> <b>Executive Workspace</b></div><div class="top-actions"><span class="status"><i></i> Demo environment</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar small">YK</div></div></header>
     <section class="page" id="overview">
-      <div class="welcome"><div><p class="eyebrow">MONDAY, DECEMBER 14, 2026</p><h1>Good day, CEO. <span>✦</span></h1><p class="muted">Your AI leadership team is ready. Here is your company at a glance.</p></div><button class="primary" onclick="openModal('commandModal')">＋ Give a command</button></div>
+      <div class="welcome"><div><p class="eyebrow" id="currentDate"></p><h1>Good day, CEO. <span>✦</span></h1><p class="muted">Your AI leadership team is ready. Here is your company at a glance.</p></div><button class="primary" onclick="openModal('commandModal')">＋ Give a command</button></div>
       <div class="notice"><b>Prototype mode:</b> This interface demonstrates the workflow. AI execution, live email, investor discovery, cloud scheduling and persistent storage require backend services and your connected accounts.</div>
       <div class="stats">
-        <article class="stat"><div class="stat-head">AI TEAM MEMBERS <span>♙</span></div><strong id="teamCount">8</strong><small><em>6 departments</em> · 2 awaiting setup</small></article>
-        <article class="stat"><div class="stat-head">ACTIVE TASKS <span>☷</span></div><strong id="activeCount">12</strong><small><em>4 in progress</em> · 8 queued</small></article>
+        <article class="stat"><div class="stat-head">AI TEAM MEMBERS <span>♙</span></div><strong id="teamCount">0</strong><small><em id="teamDepartmentCount">0</em> departments · <span id="teamSetupCount">0</span> awaiting setup</small></article>
+        <article class="stat"><div class="stat-head">ACTIVE TASKS <span>☷</span></div><strong id="activeCount">0</strong><small><em id="inProgressCount">0</em> in progress · <span id="queuedCount">0</span> queued · <span id="reviewCount">0</span> review</small></article>
         <article class="stat"><div class="stat-head">PENDING APPROVALS <span>✓</span></div><strong id="approvalCount">2</strong><small><em>CEO action required</em></small></article>
         <article class="stat"><div class="stat-head">THIS WEEK'S OUTPUT <span>↗</span></div><strong>34</strong><small><em>+18%</em> vs. last week</small></article>
       </div>

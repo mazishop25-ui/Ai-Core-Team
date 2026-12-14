@@ -1,24 +1,29 @@
 # MaziShop AI Co-Team
 
-A staged foundation for a virtual AI company team for MaziShop.
+MaziShop AI Co-Team is currently a static, browser-based dashboard prototype. It has no application backend or package-manager dependencies; dashboard data is sample data held in browser memory and is reset on reload.
 
-## What is included now
-- Existing browser dashboard prototype (`index.html`, `styles.css`, `app.js`).
-- Backend API for employee profiles, tasks, company memory, activity messages and CEO approval records.
-- AI task worker using an OpenAI API key stored only on the server.
-- PostgreSQL + Redis Docker Compose setup and seed roles for COO, CTO, CMO, CFO, retail sales, investor relations and HR.
+## Run the dashboard
 
-## What is not live yet
-The browser dashboard is not yet wired to the backend. Web research, Gmail/LinkedIn/calendar connectors, voice meeting rooms, recurring schedules, multi-agent delegation and real external-action execution still need implementation and account authorization. Approval records do not execute external actions.
+Serve the repository root with any static file server, for example:
 
-## Start backend
-See `server/README.md`. Keep `.env` private and never upload it to GitHub.
+```sh
+python3 -m http.server 8000
+```
 
-## Deployment shape
-- Frontend: GitHub Pages or a static hosting provider.
-- API + worker: DigitalOcean or another backend host.
-- Database: PostgreSQL.
-- Queue: Redis.
-- AI: server-side model API key.
+Then open <http://localhost:8000>.
 
-This is a development foundation, not a production-secure autonomous service yet. Complete authentication, security review, backups and integration testing before using company-sensitive data.
+## Optional local data services
+
+Docker Compose starts PostgreSQL and Redis for future backend development; neither service is connected to the dashboard yet.
+
+1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD` to a strong local password.
+2. Start the services with `docker compose up -d`.
+3. Check their status with `docker compose ps`.
+
+The database and Redis ports bind to localhost only. Compose requires an explicit password instead of silently using a weak default. The named volumes retain data when the containers stop.
+
+## Current scope and production readiness
+
+This repository does not currently contain a `package.json`, backend/API, Prisma schema or migrations, Dockerfile, or automated test suite. Consequently there are no Prisma validation, application build, or backend tests to run; the Compose services are infrastructure only. The dashboard's AI, approvals, meetings, tasks, and employee changes are demonstrations and do not persist or perform external actions.
+
+Before production use, implement and test the backend and data model, authentication and authorization, secure secret management, database migrations and backups, and monitoring. The current prototype and local Compose setup are not a production deployment.
